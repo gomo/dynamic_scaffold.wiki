@@ -31,6 +31,7 @@ class UsersController < ApplicationController
     ...
     # When it is new, generate a form field with normal attributes.
     config.form.password_field(:password)
+      # `if` will not be rendered if the specified block returns false.
       .if {|p| ['new', 'create'].include? p[:action]}
     config.form.password_field(:password_confirmation)
       .if {|p| ['new', 'create'].include? p[:action]}
