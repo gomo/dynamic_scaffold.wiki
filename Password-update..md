@@ -35,7 +35,7 @@ class UsersController < ApplicationController
     config.form.password_field(:password_confirmation)
       .if {|p| ['new', 'create'].include? p[:action]}
 
-    # When it is new, generate a form field with virtual attributes.
+    # When it is update, generate a form field with virtual attributes.
     config.form.password_field(:password_edit)
       # `proxy` uses the label and error messages with specified attribute.
       .proxy(:password)
