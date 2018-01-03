@@ -17,7 +17,6 @@ class User < ApplicationRecord
 
   def password_confirmation_edit=(value)
     @password_confirmation_edit = value
-    # If the value is not empty, assign it to the original attribute.
     self.password_confirmation = value if value.present?
   end
 end
