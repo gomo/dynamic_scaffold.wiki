@@ -30,14 +30,14 @@ class UsersController < ApplicationController
   include DynamicScaffold::Controller
   dynamic_scaffold User do |config|
     ...
-    # When it is new, generate a form field with normal attributes.
+    # When it is new, generate form fields with normal attributes.
     config.form.password_field(:password)
       # `if` block returns false, this field will not be rendered.
       .if {|p| ['new', 'create'].include? p[:action]}
     config.form.password_field(:password_confirmation)
       .if {|p| ['new', 'create'].include? p[:action]}
 
-    # When it is update, generate a form field with virtual attributes.
+    # When it is update, generate form fields with virtual attributes.
     config.form.password_field(:password_edit)
       # When call `proxy`, the values of the specified attribute will be used for label and error messages.
       .proxy(:password)
