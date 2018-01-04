@@ -32,14 +32,14 @@ class UsersController < ApplicationController
     ...
     # When it is new, generate a form field with normal attributes.
     config.form.password_field(:password)
-      # `if` will not be rendered if the specified block returns false.
+      # `if` block returns false, this field will not be rendered.
       .if {|p| ['new', 'create'].include? p[:action]}
     config.form.password_field(:password_confirmation)
       .if {|p| ['new', 'create'].include? p[:action]}
 
     # When it is update, generate a form field with virtual attributes.
     config.form.password_field(:password_edit)
-      # `proxy` uses the label and error messages with specified attribute.
+      # When call `proxy`, the values of the specified attribute will be used for label and error messages.
       .proxy(:password)
       .if {|p| ['edit', 'update'].include? p[:action]}
     config.form.password_field(:password_confirmation_edit)
