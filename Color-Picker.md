@@ -17,7 +17,7 @@ class EventTypesController < ScaffoldController
 ```
 
 ```erb
-# view
+<% # view %>
 <script>
   jQuery(function($){
     $("#color-picker").spectrum();
