@@ -18,6 +18,9 @@ class EventTypesController < ScaffoldController
 
 ```erb
 <% # view %>
+<%= stylesheet_link_tag    'https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/spectrum.min.css', media: 'all', 'data-turbolinks-track': 'reload' %>
+<%= javascript_include_tag 'https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/spectrum.min.js', 'data-turbolinks-track': 'reload' %>
+<%= javascript_include_tag 'https://cdnjs.cloudflare.com/ajax/libs/spectrum/1.8.0/i18n/jquery.spectrum-ja.min.js', 'data-turbolinks-track': 'reload' %>
 <script>
   jQuery(function($){
     $("#color-picker").spectrum();
