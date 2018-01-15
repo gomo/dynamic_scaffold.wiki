@@ -5,7 +5,7 @@ It is possible using the `if`/`unless` method and the `proxy` method.
 1. Add virtual attributes to the model.
 
 ```rb
-# app/models/user.rb
+# model
 class User < ApplicationRecord
   attr_reader :password_edit, :password_confirmation_edit
 
@@ -25,7 +25,7 @@ end
 2. Configure dynamic scaffold.
 
 ```rb
-# app/controllers/users_controller.rb
+# controller
 class UsersController < ApplicationController
   include DynamicScaffold::Controller
   dynamic_scaffold User do |config|
