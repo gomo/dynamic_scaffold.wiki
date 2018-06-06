@@ -1,4 +1,4 @@
-datetime_field and datetime_local_field are not supported. Because the second is displayed in the field, but you can not edit it(I tried it with chrome).
+datetime_field and datetime_local_field are not supported. Because the seconds of time is displayed in the field, but you can not edit it(I tried it with chrome).
 
 If you use them, I recommend using `:block`.
 
