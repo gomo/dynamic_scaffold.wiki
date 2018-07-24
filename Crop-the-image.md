@@ -22,14 +22,14 @@ class ShopController < ApplicationController
     )
 ```
 
-And, mount image uploader,
+And, mount image uploader to model,
 
 ```rb
 class Shop < ApplicationRecord
   mount_uploader :image, ShopImageUploader
 ```
 
-And, add the process to crop to uploader.
+And, add the process to uploader.
 
 ```rb
 class ShopImageUploader < CarrierWave::Uploader::Base
