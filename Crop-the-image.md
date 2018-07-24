@@ -22,11 +22,12 @@ class ShopController < ApplicationController
     )
 ```
 
-And, mount image uploader to model,
+And, mount image uploader and add virtual attribute `cropper_{attribute_name}` to model,
 
 ```rb
 class Shop < ApplicationRecord
   mount_uploader :image, ShopImageUploader
+  attr_accessor :cropper_image
 ```
 
 And, add the process to the uploader. We have set cropper information in the model 'cropper_ [column_name]` attribute with JSON format.
