@@ -1,0 +1,53 @@
+We support the [cropper](https://fengyuanchen.github.io/cropper/) for `carrierwave_image`.
+
+First, you load javascript and css in you edit view.
+
+```erb
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.1/cropper.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.1/cropper.js"></script>
+<%= render 'dynamic_scaffold/bootstrap/edit' %>
+```
+
+Then pass the options of cropper to item method.
+
+```rb
+class ShopController < ApplicationController
+  include DynamicScaffold::Controller
+  dynamic_scaffold Shop do |config|
+
+    config.form.item(
+      :carrierwave_image,
+      :image,
+      cropper: { aspectRatio: 16.0 / 9.0, }
+    )
+```
+
+And, mount image uploader,
+
+```rb
+class Shop < ApplicationRecord
+  mount_uploader :image, ShopImageUploader
+```
+
+And, add the process to crop to uploader.
+
+```rb
+class ShopImageUploader < CarrierWave::Uploader::Base
+  include CarrierWave::MiniMagick
+
+  process :cropper
+
+  def cropper
+    if model.cropper_image
+      detail = JSON.parse(model.cropper_image)
+      manipulate! do |img|
+        img.crop("#{detail['width']}x#{detail['height']}+#{detail['x']}+#{detail['y']}")
+        img
+      end
+    end
+  end
+```
+
+
+
+
