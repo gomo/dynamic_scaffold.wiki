@@ -29,7 +29,7 @@ class Shop < ApplicationRecord
   mount_uploader :image, ShopImageUploader
 ```
 
-And, add the process to uploader.
+And, add the process to the uploader. We have set cropper information in the model 'cropper_ [column_name]` attribute with JSON format.
 
 ```rb
 class ShopImageUploader < CarrierWave::Uploader::Base
