@@ -8,7 +8,7 @@ First, you load javascript and css in you edit view.
 <%= render 'dynamic_scaffold/bootstrap/edit' %>
 ```
 
-Then pass the options of cropper to item method.
+Then pass the options of cropper to item method in your controller.
 
 ```rb
 class ShopController < ApplicationController
