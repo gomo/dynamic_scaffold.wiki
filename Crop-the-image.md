@@ -55,28 +55,3 @@ class ShopImageUploader < CarrierWave::Uploader::Base
   end
 ```
 
-If you want to process after validate, use before_save hook of the model instead of the uploader's `process`.
-
-```rb
-class ShopImageUploader < CarrierWave::Uploader::Base
-  include CarrierWave::MiniMagick
-
-  def crop
-...
-```
-
-```rb
-class Shop < ApplicationRecord
-  mount_uploader :image, ShopImageUploader
-  attr_accessor :cropper_image
-  before_save :crop_image
-
-  def crop_image
-    return unless image_changed?
-    return if image.blank?
-    image.crop
-  end
-```
-
-
-
