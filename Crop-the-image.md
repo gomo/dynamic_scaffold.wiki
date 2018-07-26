@@ -55,7 +55,7 @@ class ShopImageUploader < CarrierWave::Uploader::Base
   end
 ```
 
-If you want to process after validate, override the model `store_[column_name]!` Instead of `process`.
+If you want to process after validate, use before_save hook of the model instead of the uploader's `process`.
 
 ```rb
 class ShopImageUploader < CarrierWave::Uploader::Base
@@ -69,10 +69,12 @@ class ShopImageUploader < CarrierWave::Uploader::Base
 class Shop < ApplicationRecord
   mount_uploader :image, ShopImageUploader
   attr_accessor :cropper_image
+  before_save :crop_image
 
-  def store_image!
+  def crop_image
+    return unless image_changed?
+    return if image.blank?
     image.crop
-    super
   end
 ```
 
