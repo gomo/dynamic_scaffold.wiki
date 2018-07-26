@@ -55,7 +55,15 @@ class ShopImageUploader < CarrierWave::Uploader::Base
   end
 ```
 
-If you want to process after validate, override the model `store_ [column_name]!` Instead of `process`.
+If you want to process after validate, override the model `store_[column_name]!` Instead of `process`.
+
+```rb
+class ShopImageUploader < CarrierWave::Uploader::Base
+  include CarrierWave::MiniMagick
+
+  def crop
+...
+```
 
 ```rb
 class Shop < ApplicationRecord
