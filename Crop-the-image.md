@@ -1,11 +1,17 @@
 We support the [cropper](https://fengyuanchen.github.io/cropper/) for `carrierwave_image`.
 
-First, you load javascript and css in you edit view.
+First, you load javascript and css in you edit view. You must read both new and edit.
 
 ```erb
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.1/cropper.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.1/cropper.js"></script>
 <%= render 'dynamic_scaffold/bootstrap/edit' %>
+```
+
+```erb
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.1/cropper.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.4.1/cropper.js"></script>
+<%= render 'dynamic_scaffold/bootstrap/new' %>
 ```
 
 Then pass the options of cropper to item method in your controller.
@@ -36,9 +42,9 @@ And, add the process to the uploader. We have set cropper information in the mod
 class ShopImageUploader < CarrierWave::Uploader::Base
   include CarrierWave::MiniMagick
 
-  process :cropper
+  process :crop
 
-  def cropper
+  def crop
     if model.cropper_image
       detail = JSON.parse(model.cropper_image)
       manipulate! do |img|
@@ -49,6 +55,18 @@ class ShopImageUploader < CarrierWave::Uploader::Base
   end
 ```
 
+If you want to process after validate, override the model `store_ [column_name]!` Instead of `process`.
+
+```
+class Shop < ApplicationRecord
+  mount_uploader :image, ShopImageUploader
+  attr_accessor :cropper_image
+
+  def store_image!
+    image.crop
+    super
+  end
+```
 
 
 
