@@ -31,18 +31,18 @@ class UsersController < ApplicationController
   dynamic_scaffold User do |config|
     ...
     # When it is new, generate form fields with normal attributes.
-    config.form.password_field(:password)
+    config.form.item(:password_field, :password)
       # `if` block returns false, this field will not be rendered.
       .if {|p| ['new', 'create'].include? p[:action]}
-    config.form.password_field(:password_confirmation)
+    config.form.item(:password_field, :password_confirmation)
       .if {|p| ['new', 'create'].include? p[:action]}
 
     # When it is update, generate form fields with virtual attributes.
-    config.form.password_field(:password_edit)
+    config.form.item(:password_field, :password_edit)
       # When call `proxy`, the values of the specified attribute will be used for label and error messages.
       .proxy(:password)
       .if {|p| ['edit', 'update'].include? p[:action]}
-    config.form.password_field(:password_confirmation_edit)
+    config.form.item(:password_field, :password_confirmation_edit)
       .proxy(:password_confirmation)
       .if {|p| ['edit', 'update'].include? p[:action]}
     ...
