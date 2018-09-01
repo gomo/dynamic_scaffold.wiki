@@ -55,21 +55,4 @@ class ShopImageUploader < CarrierWave::Uploader::Base
   end
 ```
 
-If you want to crop after pass validations, just check the model's `valid?` before crop.
-
-```rb
-  process :crop
-
-  def crop
-    return unless model.valid?
-    if model.cropper_image
-      detail = JSON.parse(model.cropper_image)
-      manipulate! do |img|
-        img.crop("#{detail['width']}x#{detail['height']}+#{detail['x']}+#{detail['y']}")
-        img
-      end
-    end
-  end
-```
-
 
