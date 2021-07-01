@@ -50,7 +50,7 @@ end
 
 # Notes
 
-You can set both ShopData object and hash to data attributes. But when you get data value from shop model, you always get ShopData's instance object except the data attribute is nil. When it is nil, you get nil.
+You can set both ShopData object and hash to data attributes. But when you get value from data attribute, you always get ShopData's instance object except it is nil. When nil, you get nil.
 
 ```rb
 shop = Shop.new
