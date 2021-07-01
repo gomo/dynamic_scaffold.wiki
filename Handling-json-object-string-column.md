@@ -50,5 +50,31 @@ end
 
 # Notes
 
+You can set both ShopData object and hash to data attributes. But when you get data value from shop model, you always get ShopData's instance object except the data attribute is nil. When it is nil, you get nil.
+
+```rb
+shop = Shop.new
+
+shop.data
+# => nil
+
+shop.data = { foobar: 'value' }
+shop.data
+# => ShopData instance
+
+shop.data.foobar
+# => value
+
+shop.data = ShopData.new
+shop.data.foobar
+# => nil
+```
+
+
+
+
+
+
+
 
 
