@@ -70,6 +70,10 @@ shop.data.foobar
 shop.data = ShopData.new
 shop.data.foobar
 # => nil
+
+shop.data = ShopData.new(foobar: 'caboooon')
+shop.data.foobar
+# => caboooon
 ```
 
 
