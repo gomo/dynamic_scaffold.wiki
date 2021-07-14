@@ -1,11 +1,12 @@
 ```ruby
+# You must turn on `multiple` flag to permit this param.
 config.form.item(:block, :sales_type_ids, multiple: true) do |form, field|
   tag.div class: 'wrapper' do
-    # Need when submitted with empty check.
+    # Need when submitted with empty.
     concat(form.hidden_field(:sales_type_ids, value: '', multiple: field.multiple))
 
     # Group iteration
-    SalesTypeCategory.eager_load(:sales_types).merge(SalesType.alived).ordered.merge(SalesType.ordered).each do |category|
+    SalesTypeCategory.eager_load(:sales_types).each do |category|
       concat(
         tag.div(class: 'category mb-3') do
           concat(
