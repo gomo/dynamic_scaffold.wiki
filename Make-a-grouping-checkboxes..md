@@ -1,5 +1,5 @@
 ```ruby
-# You must turn on `multiple` flag to permit this param.
+# You must turn on `multiple` flag to permit this param for an array.
 config.form.item(:block, :sales_type_ids, multiple: true) do |form, field|
   tag.div class: 'wrapper' do
     # Need when submitted with empty.
