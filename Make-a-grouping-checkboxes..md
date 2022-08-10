@@ -22,7 +22,6 @@ config.form.item(:block, :sales_type_ids, multiple: true) do |form, field|
                   tag.div(class: 'form-check form-check-inline', style: 'width: 390px;') do
                     concat(
                       form.check_box(field.name, {
-                        checked: form.object.sales_type_ids.include?(sales_type.id),
                         id: id,
                         multiple: field.multiple,
                         include_hidden: false,
