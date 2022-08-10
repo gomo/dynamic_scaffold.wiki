@@ -20,15 +20,8 @@ config.form.item(:block, :sales_type_ids, multiple: true) do |form, field|
                 id = "#{field.name}_#{sales_type.id}"
                 concat(
                   tag.div(class: 'form-check form-check-inline', style: 'width: 390px;') do
-                    concat(
-                      form.check_box(field.name, {
-                        id: id,
-                        multiple: field.multiple,
-                        include_hidden: false,
-                        class: 'form-check-input',
-                      }, sales_type.id)
-                    )
-                    concat tag.label sales_type.name, for: id, class: 'form-check-label'
+                    # This is a view helper provided by dynamic_scaffold.
+                    render_check_box(form, field, sales_type.id, sales_type.name, { class: 'form-check-input' }, class: 'form-check-label')
                   end
                 )
               end
