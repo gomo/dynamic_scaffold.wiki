@@ -28,7 +28,7 @@ config.form.item(:block, :sales_type_ids, multiple: true) do |form, field|
                         class: 'form-check-input',
                       }, sales_type.id)
                     )
-                    concat tag.label sales_type.name, for: id, class: 'form-check-lable'
+                    concat tag.label sales_type.name, for: id, class: 'form-check-label'
                   end
                 )
               end
