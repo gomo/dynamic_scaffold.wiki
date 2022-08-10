@@ -21,6 +21,7 @@ config.form.item(:block, :sales_type_ids, multiple: true) do |form, field|
                 concat(
                   tag.div(class: 'form-check form-check-inline', style: 'width: 390px;') do
                     # This is a view helper provided by dynamic_scaffold.
+                    # https://github.com/gomo/dynamic_scaffold/blob/e60940798fbd6dead111e5823e34a9d2520677bb/app/helpers/dynamic_scaffold_helper.rb#L18-L32
                     render_check_box(form, field, sales_type.id, sales_type.name, { class: 'form-check-input' }, class: 'form-check-label')
                   end
                 )
